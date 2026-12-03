@@ -9,3 +9,6 @@ class Car(Vehicle):
     def get_info(self):
         base = super().get_info()
         return f"{base}, дверей: {self.doors}"
+
+    def move(self):
+        return "Автомобиль едет по дороге"

@@ -11,3 +11,6 @@ class Motorcycle(Vehicle):
         if self.has_sidecar:
             return f"{base}, с коляской"
         return f"{base}, без коляски"
+
+    def move(self):
+        return "Мотоцикл едет по дороге"
