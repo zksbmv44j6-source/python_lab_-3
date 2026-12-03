@@ -1,10 +1,13 @@
-from models.vehicle import Vehicle
 from models.car import Car
+from models.truck import Truck
+from models.motorcycle import Motorcycle
 
-try:
-    lada = Vehicle("Lada", "Vesta", 2023)
-except TypeError as error:
-    print("Ошибка:", error)
+vehicles = [
+    Car("Toyota", "Camry", 2024, 4),
+    Truck("КАМАЗ", "54901", 2023, 20),
+    Motorcycle("Урал", "Турист", 2022, True),
+]
 
-car = Car("Toyota", "Camry", 2024, 4)
-print(car.move())
+for vehicle in vehicles:
+    print(vehicle.move())
+    print(f"  {vehicle.get_info()}")
