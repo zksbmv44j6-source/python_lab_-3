@@ -48,7 +48,7 @@ class MainWindow(QMainWindow):
         self.add_button.clicked.connect(self.add_task)
         self.task_input.returnPressed.connect(self.add_task)
         self.delete_button.clicked.connect(self.delete_task)
-
+        self.clear_button.clicked.connect(self.clear_tasks) 
     def add_task(self):
         text = self.task_input.text().strip()
         if not text:
@@ -70,3 +70,20 @@ class MainWindow(QMainWindow):
         )
         if answer == QMessageBox.StandardButton.Yes:
             self.task_list.takeItem(row)
+
+    def clear_tasks(self):
+        # Проверяем, есть ли вообще задачи в списке (count() возвращает количество элементов)
+        if self.task_list.count() == 0:
+            QMessageBox.information(self, "Информация", "Список задач уже пуст")  # Сообщаем пользователю, что удалять нечего
+            return  # Выходим из метода, чтобы не спрашивать подтверждение впустую
+
+        # Запрашиваем подтверждение на полную очистку списка
+        answer = QMessageBox.question(
+            self,  # Родительское окно
+            "Очистка списка",  # Заголовок окна
+            "Вы действительно хотите удалить все задачи?",  # Текст вопроса
+        )
+
+        # Если пользователь подтвердил действие
+        if answer == QMessageBox.StandardButton.Yes:
+            self.task_list.clear()  # Полностью очищаем виджет QListWidget            
