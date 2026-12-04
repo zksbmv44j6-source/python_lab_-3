@@ -48,7 +48,8 @@ class MainWindow(QMainWindow):
         self.add_button.clicked.connect(self.add_task)
         self.task_input.returnPressed.connect(self.add_task)
         self.delete_button.clicked.connect(self.delete_task)
-        self.clear_button.clicked.connect(self.clear_tasks) 
+        self.clear_button.clicked.connect(self.clear_tasks)
+
     def add_task(self):
         text = self.task_input.text().strip()
         if not text:
@@ -56,6 +57,7 @@ class MainWindow(QMainWindow):
             return
         self.task_list.addItem(text)
         self.task_input.clear()
+        self.update_counter()
 
     def delete_task(self):
         row = self.task_list.currentRow()
@@ -70,6 +72,7 @@ class MainWindow(QMainWindow):
         )
         if answer == QMessageBox.StandardButton.Yes:
             self.task_list.takeItem(row)
+            self.update_counter()
 
     def clear_tasks(self):
         # Проверяем, есть ли вообще задачи в списке (count() возвращает количество элементов)
@@ -86,4 +89,9 @@ class MainWindow(QMainWindow):
 
         # Если пользователь подтвердил действие
         if answer == QMessageBox.StandardButton.Yes:
-            self.task_list.clear()  # Полностью очищаем виджет QListWidget            
+            self.task_list.clear()  # Полностью очищаем виджет QListWidget
+            self.update_counter()
+
+    def update_counter(self):
+        count = self.task_list.count()
+        self.counter_label.setText(f"Количество задач: {count}")
