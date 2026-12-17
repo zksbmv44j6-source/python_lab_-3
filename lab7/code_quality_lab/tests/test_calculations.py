@@ -1,6 +1,6 @@
 import pytest
 
-from calculations import calculate_average, count_positive, find_max
+from calculations import analyze_numbers, calculate_average, count_positive, find_max
 
 
 def test_average_positive():
@@ -30,6 +30,27 @@ def test_count_positive_mixed():
 def test_count_positive_all_negative():
     assert count_positive([-3, -2, -1]) == 0
 
+
 def test_average_empty_list():
     with pytest.raises(ValueError):
         calculate_average([])
+
+
+def test_analyze_positive_numbers():
+    assert analyze_numbers([2, 4, 6]) == (2, 6, 4)
+
+
+def test_analyze_negative_numbers():
+    assert analyze_numbers([-6, -4, -2]) == (-6, -2, -4)
+
+
+def test_analyze_mixed_numbers():
+    assert analyze_numbers([-2, 0, 5]) == (-2, 5, 1)
+
+
+def test_analyze_single_number():
+    assert analyze_numbers([7]) == (7, 7, 7)
+
+
+def test_analyze_empty_list():
+    assert analyze_numbers([]) is None
